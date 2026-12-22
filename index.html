@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IBPS English Practice</title>
+<meta name="claude:search" content="An English practice app for IBPS bank exams. Choose a topic and difficulty, take 20-question tests, and revise your mistakes. Mobile-friendly.">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mute:#56627a;--line:#d5ddea;--main:#1d4ed8;--on:#fff;--ok:#0f7a4a;--no:#b42318;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1624;--card:#18223a;--ink:#e8eefb;--mute:#a5b1c9;--line:#2c3955;--main:#8ab0ff;--on:#0f1624;--ok:#5fd39a;--no:#ff9b90;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1624;--card:#18223a;--ink:#e8eefb;--mute:#a5b1c9;--line:#2c3955;--main:#8ab0ff;--on:#0f1624;--ok:#5fd39a;--no:#ff9b90;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:1.4rem;margin:4px 0}
+nav{display:flex;gap:6px;margin:12px 0}
+button,summary{font:inherit;cursor:pointer}
+button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px}
+nav button{flex:1}
+select{display:block;width:100%;font:inherit;padding:10px;margin:4px 0 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+button.on,.go{background:var(--main);color:var(--on);border-color:var(--main)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.ok{border:2px solid var(--ok)}.no{border:2px solid var(--no)}
+.m{color:var(--mute)}.pre{white-space:pre-wrap}
+progress{width:100%;accent-color:var(--main)}
+h1{font-size:1.6rem;color:var(--main)}
+nav{position:sticky;top:env(safe-area-inset-top,0);background:var(--bg);padding:8px 0;z-index:2}
+button{min-height:48px;border-radius:14px}
+.go{width:100%;font-weight:700;margin:6px 0}
+.box{border-radius:16px;padding:16px}
+.opt{border-width:2px}
+.opt:disabled{color:var(--ink);opacity:1}
+#clock{font-weight:700;text-align:right}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+</style><style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;700&display=swap');
+:root{--bg:#f4f2ff;--card:#fff;--ink:#231b4d;--mute:#645d86;--line:#e0dbf7;--main:#5b3fd6;--on:#fff;--sun:#ffc94a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14102b;--card:#1f1940;--ink:#f0edff;--mute:#b3abd9;--line:#3a3169;--main:#b3a1ff;--on:#14102b}}
+:root[data-theme=dark]{--bg:#14102b;--card:#1f1940;--ink:#f0edff;--mute:#b3abd9;--line:#3a3169;--main:#b3a1ff;--on:#14102b}
+body{font-family:Nunito,system-ui,sans-serif}
+h1{font-family:'Baloo 2',system-ui,sans-serif;font-size:1.8rem;line-height:1.2;background:var(--main);color:var(--on);margin:0;padding:22px 18px 6px;border-radius:24px 24px 0 0}
+#stat{background:var(--main);color:var(--on);padding:0 18px 18px;border-radius:0 0 24px 24px;border-bottom:6px solid var(--sun)}
+#view h1{border-radius:18px;padding:14px;text-align:center}
+nav button{border-radius:999px;font-weight:700}
+button{transition:transform .1s}
+button:active{transform:scale(.97)}
+.box{box-shadow:0 6px 18px rgba(60,40,150,.09)}
+label{font-weight:700}
+select{border-width:2px;border-radius:14px;min-height:50px}
+.opt{border-radius:14px}
+.opt.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.opt.no{background:color-mix(in srgb,var(--no) 16%,var(--card))}
+progress{appearance:none;height:10px;border:0;border-radius:9px;overflow:hidden;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--sun)}
+progress::-moz-progress-bar{background:var(--sun)}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style></head><body><main>
+<h1>IBPS English practice</h1>
+<div class="m" id="stat"></div>
+<nav><button data-t="test">Test</button><button data-t="wrong">Mistakes</button></nav>
+<div id="view"></div>
+</main><script>
+const $=id=>document.getElementById(id);
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+let S={lv:'Easy',tp:'Mixed practice',hist:[],wrong:[],cur:null};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('ibps40'))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem('ibps40',JSON.stringify(S))}catch(e){}};
+
+const NOTES=[
+['Tenses: the 12 forms','Tense tells the time of an action. V1 = go, V2 = went, V3 = gone.\n\n1. Simple present: V1 (add s/es for he, she, it). Habits and facts. “The bank opens at 10.” Clues: always, usually, every day.\n2. Present continuous: am/is/are + V-ing. Happening now. “She is studying.” Clues: now, at present.\n3. Present perfect: has/have + V3. Past action linked to now. “I have finished.” Clues: just, already, yet, ever.\n4. Present perfect continuous: has/have been + V-ing. Began earlier, still going. “He has been waiting for an hour.” Clues: since, for.\n\n5. Simple past: V2. Finished at a past time. “I met him yesterday.” Clues: ago, last week.\n6. Past continuous: was/were + V-ing. In progress at a past moment. “I was reading when he called.”\n7. Past perfect: had + V3. The earlier of two past actions. “The train had left before I reached.”\n8. Past perfect continuous: had been + V-ing. Lasting up to a past point. “She had been working there for two years when I joined.”\n\n9. Simple future: will + V1. “I will call you.”\n10. Future continuous: will be + V-ing. “This time tomorrow I will be travelling.”\n11. Future perfect: will have + V3. Done before a future time. “I will have completed it by June.”\n12. Future perfect continuous: will have been + V-ing. “By May, he will have been teaching for five years.”\n\nExam traps\nWrong: I have seen him yesterday. Right: I saw him yesterday.\nWrong: If it will rain, I will stay. Right: If it rains, I will stay.\nWrong: I am knowing the answer. Right: I know the answer.\nWrong: He is here since Monday. Right: He has been here since Monday.'],
+['Subject and verb agreement','The verb must match its subject. In the present tense, a singular subject usually takes s: She goes. They go. I and you take no s.\n\n1. Two subjects joined by and are plural: Ravi and Sita are here. One idea stays singular: Bread and butter is my breakfast.\n2. With along with, as well as, together with, the verb follows the first subject: The manager, along with his staff, is present.\n3. With or, nor, either or, neither nor, follow the nearer subject: Neither he nor his friends are coming.\n4. Each, every, everyone, anybody, nobody are singular: Every student has a book.\n5. One of the + plural noun takes a singular verb: One of the files is missing.\n6. The number of is singular. A number of is plural.\n7. A total of time, money or distance is singular: Ten kilometres is a long walk.\n8. Ignore words in between: The quality of the mangoes is good.\n9. There is + singular, there are + plural.\n10. Team or committee is singular when acting as one unit, plural when members act separately.'],
+['Articles: a, an, the','A or an means any one. Choose by sound: an hour, a university.\nThe means a particular one: the sun, the RBI.\nNo article for general ideas: Honesty is good.'],
+['Prepositions','At 5 pm, on Monday, in June.\nSince + starting point (since 2020). For + length (for two years).\nFixed pairs: good at, interested in, depend on, comply with, prefer tea to coffee.\nNo preposition: discuss the plan, reach the bank, order a meal.'],
+['Conditionals','Real: If it rains, I will stay.\nImagined now: If I were rich, I would travel.\nImagined past: If he had studied, he would have passed.'],
+['Common error traps','Uncountable, no plural s: information, advice, furniture, equipment.\nHardly had… when. No sooner had… than.\nUse “between you and me”, not “you and I”.\nOne of the boys is (plural noun, singular verb).'],
+['How to solve each question type','Reading passage: read the questions first, then find the line that proves the answer.\nCloze test: read the whole paragraph before filling.\nPara jumble: find the opening sentence, then link pronouns (he, this, such) to the nouns before them.\nError spotting: check verb, subject, tense, preposition, article, in that order.'],
+['Parts of speech','Noun: a name (bank, Ravi, honesty).\nPronoun: used in place of a noun (he, they).\nVerb: action or state (work, is).\nAdjective: describes a noun (a quick reply).\nAdverb: describes a verb, adjective or adverb (replied quickly).\nPreposition: shows relation (in, on, by).\nConjunction: joins (and, but, because).\nInterjection: sudden feeling (Oh!).'],
+['Nouns and number','Always plural: scissors, trousers, police, people, cattle.\nLook plural but singular: news, mathematics, physics.\nA five-year plan, a ten-rupee note: no plural s before the noun.\nPossession: the manager’s cabin, the customers’ forms.'],
+['Pronouns','Subject: I, he, she, we, they. Object: me, him, her, us, them.\nIt’s = it is. Its = belonging to it.\nWho does the action, whom receives it: Who called? To whom did you write?\nAfter each or everyone, formal exam usage is his or her.'],
+['Adjectives and adverbs','Compare two with -er or more, three or more with -est or most.\nNever double: “more better” is wrong.\nSenior, junior, superior take to, not than.\nFew = almost none. A few = some. Little and a little work the same way for uncountable things.\nHardly means almost not; it is not the adverb of hard.'],
+['Modals','Can: ability. May: permission or possibility. Must: strong need. Should: advice.\nAfter a modal use the base verb: He can swim.\nShould have done: it was right, but it did not happen.'],
+['Active and passive voice','Active: The clerk opened the account.\nPassive: The account was opened by the clerk.\nPattern: form of be + third form of the verb.\nIs written, is being written, has been written, was written, will be written.'],
+['Direct and indirect speech','Direct: He said, “I am busy.”\nIndirect: He said that he was busy.\nAfter a past reporting verb: am to was, will to would, today to that day, tomorrow to the next day.\nQuestions take statement order: She asked where I lived.'],
+['Gerunds and infinitives','Verb + ing: enjoy, avoid, finish, suggest, mind.\nTo + verb: want, decide, hope, agree, refuse.\nAfter a preposition use -ing: good at solving.\nLook forward to meeting you (not to meet).'],
+['Conjunctions and pairs','Either… or. Neither… nor. Not only… but also. Both… and.\nAlthough… (no but). Because… (no so).\nUnless means if not, so do not add another not.\nLest is followed by should.'],
+['Parallel structure','Items in a list keep the same form.\nWrong: She likes reading, to swim and games.\nRight: She likes reading, swimming and playing games.'],
+['Question tags and inversion','Positive sentence, negative tag: You are ready, aren’t you?\nNegative sentence, positive tag: He didn’t go, did he?\nAfter never, seldom, rarely or not only at the start, put the helping verb first: Never have I seen this.'],
+['Words often confused','Affect (verb) changes something; effect (usually noun) is the result.\nAdvice (noun), advise (verb).\nPrincipal: main, or head; principle: a rule.\nLoose: not tight; lose: misplace.\nBorrow means take; lend means give.\nStationary: not moving; stationery: paper and pens.']];
+
+const LEVELS=['Easy','Moderate','Exam level'],TOPICS=['Mixed practice','Reading comprehension','Error spotting','Fill in the blanks','Cloze test','Sentence improvement','Para jumbles','Vocabulary','Tenses','Subject and verb agreement','Articles and prepositions'];
+function pick(v,label,list,key){const s=el('select');list.forEach(x=>s.append(el('option',x)));s.value=S[key];s.disabled=busy;s.onchange=()=>{S[key]=s.value;save()};const l=el('label',label);l.append(s);v.append(l)}
+function head(){const n=S.hist.length,a=S.hist.slice(-5);$('stat').textContent=`Tests done: ${n}`+(n?`. Recent accuracy: ${Math.round(a.reduce((s,x)=>s+x,0)/a.length*5)}%`:'')}
+let tab='test',busy=false,msg='';
+function show(){head();document.querySelectorAll('nav button').forEach(b=>b.className=b.dataset.t===tab?'on':'');
+const v=$('view');v.replaceChildren();
+if(tab==='learn'){NOTES.forEach(([t,b])=>{const d=el('details',null,'box');d.append(el('summary',t),el('p',b,'pre'));detail(d,t);v.append(d)})}
+else if(tab==='wrong'){if(!S.wrong.length)v.append(el('p','Questions you get wrong will collect here for revision.'));
+S.wrong.slice().reverse().forEach(q=>{const d=el('details',null,'box');d.append(el('summary',q.q),el('p',`Answer: ${q.o[q.a]}. ${q.why}`));v.append(d)})}
+else test(v)}
+
+function detail(d,t){const out=el('p',(S.more||{})[t]||'','pre'),b=el('button','Explain this in detail');b.hidden=!!out.textContent;
+b.onclick=async()=>{b.disabled=true;out.textContent='Writing your lesson…';
+try{const sample=await claude.use('sample');if(!sample){out.textContent='Open this page while signed in to Claude to get detailed lessons.';return}
+const r=await sample(`Teach the English grammar topic “${t}” to an IBPS bank exam student who is weak in English. Use very simple words. Give every rule with a correct example, then common exam mistakes (wrong and right), then 5 practice questions with answers at the end. Plain text only, no markdown symbols. About 600 words.`,{cache:false});
+out.textContent=r.text;if(!r.truncated){S.more=Object.assign(S.more||{},{[t]:r.text});save();b.hidden=true}}
+catch(e){out.textContent='Could not write the lesson. Please try again.'}finally{b.disabled=false}};
+d.append(b,out)}
+function tick(){const c=$('clock'),t=S.cur;if(!c||!t||!t.start||Object.keys(t.ans).length===t.qs.length)return;const s=Math.max(0,1200-Math.floor((Date.now()-t.start)/1000));c.textContent=s?`Time left ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'20 minutes are over. Finish the remaining questions.'}
+setInterval(tick,1000);
+const READY=[
+['Spot the error: She go to the bank every Monday.','She go|to the bank|every Monday|No error',0,'She is singular, so use goes.'],
+['Spot the error: I have met him yesterday.','I have met|him|yesterday|No error',0,'With yesterday, use simple past: I met.'],
+['Spot the error: Each of the boys have a pen.','Each of|the boys|have a pen|No error',2,'Each is singular: has a pen.'],
+['Spot the error: He gave me many advices.','He gave|me|many advices|No error',2,'Advice has no plural. Say much advice.'],
+['Spot the error: The number of applicants has risen.','The number of|applicants|has risen|No error',3,'The number of takes a singular verb.'],
+['He is good ___ mathematics.','in|at|on|for',1,'The fixed pair is good at.'],
+['She has lived here ___ 2019.','for|from|since|by',2,'Use since with a starting point.'],
+['If I ___ you, I would apply.','am|was being|were|will be',2,'For imagined situations, use were.'],
+['The train ___ before we reached the station.','has left|had left|leaves|is leaving',1,'The earlier past action takes had + V3.'],
+['Neither the clerks nor the manager ___ present.','were|are|was|have been',2,'The verb follows the nearer subject, manager.'],
+['He is ___ honest officer.','a|an|the|no article',1,'Honest begins with a vowel sound.'],
+['I look forward to ___ from you.','hear|heard|hearing|be heard',2,'Look forward to takes the -ing form.'],
+['Choose the synonym of ABUNDANT.','scarce|plentiful|costly|tiny',1,'Abundant means more than enough.'],
+['Choose the antonym of EXPAND.','enlarge|extend|shrink|spread',2,'Expand means grow; shrink means become smaller.'],
+['Choose the synonym of PRUDENT.','careless|wise|proud|angry',1,'Prudent means careful and wise.'],
+['Choose the correct spelling.','Recieve|Receive|Receeve|Receve',1,'After c, it is ei here.'],
+['Improve: No sooner did he arrive when it rained.','when|than|then|No change',1,'No sooner pairs with than.'],
+['Improve: She is senior than me.','senior to me|more senior than me|senior from me|No change',0,'Senior takes to.'],
+['Order these: P. so he opened an account. Q. Amit got his first salary. R. He wanted to save money,','PQR|QRP|RPQ|QPR',1,'Salary comes first, then the wish, then the action.'],
+['Banks ___ loans to people who can repay them.','borrow|lend|owe|hire',1,'Banks give money, so they lend.']];
+function test(v){const t=S.cur;
+if(!t){pick(v,'What do you want to practise?',TOPICS,'tp');pick(v,'Difficulty',LEVELS,'lv');const b=el('button',busy?'Making your test, please wait…':'Start a 20-question test','go');b.disabled=busy;b.onclick=make;const r=el('button','Take the ready-made test (no waiting)','go');r.onclick=()=>{S.cur={qs:READY.map(x=>({q:x[0],o:x[1].split('|'),a:x[2],why:x[3]})),ans:{},start:Date.now()};save();show()};v.append(b,r);if(msg)v.append(el('p',msg));return}
+const c0=el('div',null,'m');c0.id='clock';v.append(c0);tick();
+v.append(Object.assign(el('progress'),{max:20,value:Object.keys(t.ans).length}));
+t.qs.forEach((q,i)=>{const c=el('div',null,'box');if(q.p&&q.p!==(t.qs[i-1]||{}).p)v.append(el('div',q.p,'box pre'));
+c.append(el('p',`${i+1}. ${q.q}`,'pre'));
+q.o.forEach((o,j)=>{const b=el('button',o,'opt');const pick=t.ans[i];
+if(pick!=null){b.disabled=true;if(j===q.a){b.classList.add('ok');b.textContent='✓ '+o}else if(j===pick){b.classList.add('no');b.textContent='✗ '+o}}
+b.onclick=()=>answer(i,j);c.append(b)});
+if(t.ans[i]!=null)c.append(el('p',q.why,'m'));v.append(c)});
+if(Object.keys(t.ans).length===t.qs.length){const s=t.qs.filter((q,i)=>t.ans[i]===q.a).length;const b=el('button','Finish test','go');
+b.onclick=()=>{S.hist.push(s);S.cur=null;save();show();scrollTo(0,0)};
+v.append(el('h1',`Score: ${s} of 20`),b)}}
+
+function answer(i,j){const t=S.cur,q=t.qs[i];t.ans[i]=j;if(j!==q.a){S.wrong.push(q);S.wrong=S.wrong.slice(-100)}save();const y=scrollY;show();scrollTo(0,y)}
+
+async function make(){busy=true;msg='';show();
+try{if(typeof claude==='undefined'){msg='Claude-written tests only work inside Claude. Use the ready-made test here.';return}
+const sample=await claude.use('sample');if(!sample){msg='New tests can’t be made here. Use the ready-made test.';return}
+const mix=S.tp==='Mixed practice'?'5 on one reading passage, 5 error spotting, 4 fill in the blanks, 3 cloze or sentence improvement, 3 para jumble or vocabulary':'all 20 on '+S.tp;
+const r=await sample.json(`Write an original IBPS bank exam English practice test. Difficulty: ${S.lv} (Easy is basic clerk level with short sentences; Exam level is PO mains). Order questions from easier to harder. Exactly 20 questions: ${mix}. Keep any passage under 250 words. Each must have one clearly correct answer; double-check it. Explain each answer in very simple English, under 30 words. Reply with JSON only: {"qs":[{"p":"passage text, only for passage or cloze questions","q":"question","o":["4 options"],"a":0,"why":"explanation"}]} where a is the index of the correct option.`,{modelTier:'default',cache:false});
+const qs=((r&&r.qs)||[]).filter(q=>q&&q.q&&Array.isArray(q.o)&&q.o[q.a]!=null).slice(0,20);
+if(qs.length<20){msg='The test came out incomplete. Tap the button to try again.';return}
+S.cur={qs,ans:{},start:Date.now()};save()}
+catch(e){msg='Could not make the test ('+(e.code||'error')+'). Wait a moment and try again.'}
+finally{busy=false;show()}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;show()});
+show();
+</script></body></html>
